@@ -1,0 +1,26 @@
+{
+  "weights_file": "yolov7-p6-bonefracture.onnx",
+  "sha256": "bf65ea16ed4a6b7cc911e60420100aeae0eb748eb8ab8ff7e88544c7c00a9320",
+  "download_url": "https://github.com/mdciri/YOLOv7-Bone-Fracture-Detection/releases/download/trained-models/yolov7-p6-bonefracture.onnx",
+  "installed_bytes": 146213309,
+  "name": "YOLOv7 Pediatric Wrist Detector",
+  "version": "trained-models / yolov7-p6-bonefracture.onnx",
+  "source": "https://github.com/mdciri/YOLOv7-Bone-Fracture-Detection",
+  "license": "GPL-3.0",
+  "adapter": "yolov7_graz_onnx_v1",
+  "input_size": 640,
+  "threshold": 0.3,
+  "classes": [
+    "boneanomaly",
+    "bonelesion",
+    "foreignbody",
+    "fracture",
+    "metal",
+    "periostealreaction",
+    "pronatorsign",
+    "softtissue",
+    "text"
+  ],
+  "input_type": "Pediatric wrist radiograph",
+  "scope": "Trained on GRAZPEDWRI-DX pediatric wrists; adult and other body regions are outside the training domain"
+}

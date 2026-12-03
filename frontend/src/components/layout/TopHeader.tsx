@@ -1,0 +1,8 @@
+import React, { useEffect, useState } from 'react';
+import { Brain, LogOut, UserRound } from 'lucide-react';
+import { User, Patient, Examination } from '../../types';
+export const TopHeader: React.FC<{ user: User|null; currentPatient?: Patient|null; studyDate?: string; onLogout: () => void }> = ({ user, onLogout }) => {
+  const [study, setStudy] = useState<Examination|null>(null);
+  useEffect(() => { const onStudy = (event: Event) => setStudy((event as CustomEvent).detail); window.addEventListener('medai-study', onStudy); return () => window.removeEventListener('medai-study', onStudy); }, []);
+  return <header className="app-header"><div className="brand"><div className="brand-icon"><Brain size={23} /></div><div><strong>MedAI<span>WORKSTATION</span></strong><small>Medical imaging & analysis</small></div></div><div className="header-context">{study ? <><UserRound size={19} /><div><small>Patient</small><strong>{study.patient_name}</strong></div><div><small>Patient ID</small><strong>{study.patient_code}</strong></div><div><small>Study uploaded</small><strong>{new Date(study.created_at).toLocaleDateString()}</strong></div></> : <><span className="status-dot" /><span>Local research workspace</span><span className="header-divider" /><span className="muted">3 imaging modules</span></>}</div><div className="account"><div className="avatar">{user?.display_name.slice(0,1)}</div><div><strong>{user?.display_name}</strong><small>{user?.role === 'ADMIN' ? 'Administrator' : 'Clinician'}</small></div><button className="icon-btn" title="Sign out" onClick={onLogout}><LogOut size={16} /></button></div></header>;
+};

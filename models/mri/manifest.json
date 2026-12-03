@@ -1,0 +1,63 @@
+{
+  "weights_file": "model.pt",
+  "sha256": "860ccb3f1c21c99d0410ad8a1ac4ef6b8fab60cec0a503b0ba42675741a750ae",
+  "download_url": "https://huggingface.co/MONAI/brats_mri_segmentation/resolve/0.5.3/models/model.pt",
+  "installed_bytes": 18840620,
+  "name": "MONAI SegResNet \u00b7 BraTS MRI",
+  "version": "0.5.3",
+  "source": "https://huggingface.co/MONAI/brats_mri_segmentation/tree/0.5.3",
+  "license": "Apache-2.0",
+  "adapter": "monai_brats_v053",
+  "preprocessing": {
+    "modalities": [
+      "t1ce",
+      "t1",
+      "t2",
+      "flair"
+    ],
+    "orientation": "source",
+    "normalization": "zscore_nonzero",
+    "spacing_mm": [
+      1,
+      1,
+      1
+    ]
+  },
+  "network": {
+    "spatial_dims": 3,
+    "in_channels": 4,
+    "out_channels": 3,
+    "init_filters": 16,
+    "blocks_down": [
+      1,
+      2,
+      2,
+      4
+    ],
+    "blocks_up": [
+      1,
+      1,
+      1
+    ],
+    "dropout_prob": 0.2
+  },
+  "output_channels": [
+    "tumor_core",
+    "whole_tumor",
+    "enhancing_tumor"
+  ],
+  "roi_size": [
+    96,
+    96,
+    96
+  ],
+  "publisher_roi_size": [
+    240,
+    240,
+    160
+  ],
+  "overlap": 0.5,
+  "threshold": 0.5,
+  "input_type": "Four registered skull-stripped 1 mm MRI sequences",
+  "scope": "BraTS-prepared T1ce/T1/T2/FLAIR only; 96-cube CPU inference windows bound memory and can differ from publisher evaluation"
+}

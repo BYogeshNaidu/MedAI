@@ -1,0 +1,14 @@
+.venv/
+data/
+evidence/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+*.py[cod]
+node_modules/
+models/**/*.pt
+models/**/*.onnx
+*.log
+

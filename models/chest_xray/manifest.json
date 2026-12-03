@@ -1,0 +1,43 @@
+{
+  "weights_file": "model-state.pt",
+  "sha256": "abbacf1527c0c61e6e88d2058431b2114e3356b4a834376ec9026f61212575be",
+  "download_url": "https://huggingface.co/torchxrayvision/densenet121-res224-all/resolve/588eadcc6a744da71f8dce768bc974ec629443f5/model.pt",
+  "installed_bytes": 28382008,
+  "name": "TorchXRayVision DenseNet121 \u00b7 All Datasets",
+  "version": "588eadcc6a744da71f8dce768bc974ec629443f5",
+  "source": "https://huggingface.co/torchxrayvision/densenet121-res224-all",
+  "license": "Apache-2.0",
+  "adapter": "torchxrayvision_densenet_v1",
+  "classes": [
+    "Atelectasis",
+    "Consolidation",
+    "Infiltration",
+    "Pneumothorax",
+    "Edema",
+    "Emphysema",
+    "Fibrosis",
+    "Effusion",
+    "Pneumonia",
+    "Pleural_Thickening",
+    "Cardiomegaly",
+    "Nodule",
+    "Mass",
+    "Hernia",
+    "Lung Lesion",
+    "Fracture",
+    "Lung Opacity",
+    "Enlarged Cardiomediastinum"
+  ],
+  "input_type": "Adult frontal chest radiograph",
+  "preprocessing": {
+    "normalize": "[-1024,1024]",
+    "crop": "center_square",
+    "resize": [
+      224,
+      224
+    ]
+  },
+  "scope": "Research pathology activation scores; no calibrated diagnosis or lesion segmentation",
+  "source_sha256": "56524913dd16a906422e8d8b66a7a5c46be1d82eb7ac012d8103776f1aa68899",
+  "conversion": "Legacy loader with restricted pickle globals and pinned publisher SHA-256; exported tensor-only state dictionary"
+}
